@@ -1,4 +1,29 @@
 export default function Page() {
+  const storeBadges = [
+    {
+      href: "https://apps.apple.com/ca/app/nomaxion/id6803583482",
+      src: "https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83",
+      alt: "Download Nomaxion on the App Store",
+      className: "h-[50px] w-auto",
+    },
+    {
+      href: "https://play.google.com/store/apps/details?id=com.Nomaxion.app",
+      src: "https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png",
+      alt: "Get Nomaxion on Google Play",
+      className: "h-[74px] w-auto",
+    },
+  ];
+
+  const appLinks = (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Download Nomaxion">
+      {storeBadges.map((store) => (
+        <a key={store.href} href={store.href} target="_blank" rel="noopener noreferrer" aria-label={store.alt} className="inline-flex items-center transition hover:opacity-80">
+          <img src={store.src} alt={store.alt} className={store.className} />
+        </a>
+      ))}
+    </div>
+  );
+
   const pillars = [
     {
       title: "Execution Control",
@@ -26,6 +51,18 @@ export default function Page() {
     "Energy, industrial, and utility operations",
     "Municipal infrastructure and public works",
     "Any regulated or procedure-driven operational environment",
+    "Pipeline Construction",
+    "Facility & Midstream",
+    "Offshore Oil & Gas",
+    "Logistics & Trucking",
+    "Civil Construction",
+    "Residential Construction / Home Building",
+    "Municipal Operations",
+    "Mining",
+    "Hydrovac / Hydro Excavation",
+    "Mechanical / Heavy-Duty",
+    "Electrical",
+    "General / Other",
   ];
 
   const workflow = [
@@ -140,6 +177,8 @@ export default function Page() {
                   CALL
                 </a>
               </div>
+
+              <div className="mt-8">{appLinks}</div>
 
               <div className="mt-10 grid max-w-3xl gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-sm text-white/65">
@@ -374,6 +413,7 @@ export default function Page() {
       </section>
 
       <footer className="px-6 pb-12 md:px-10">
+        <div className="mx-auto max-w-7xl pb-8">{appLinks}</div>
         <div className="mx-auto max-w-7xl border-t border-white/10 pt-6 text-xs leading-6 text-white/45">
           Disclaimer: Nomaxion provides an execution control and verification framework designed to support operational governance. It does not replace professional judgment, engineering oversight, regulatory compliance obligations, or site-specific decision-making. All users remain solely responsible for the accuracy, completeness, and timeliness of the information they provide, and for ensuring that all work is performed in accordance with applicable laws, standards, permits, and project requirements. Nomaxion does not guarantee the correctness of inputs, prevent all errors, or assume responsibility for field execution outcomes. Use of the platform constitutes acknowledgment that all final authority and liability remain with the responsible parties overseeing the work. Patent pending.
         </div>
